@@ -1,5 +1,5 @@
 {
-  "version": "poc-1",
+  "version": "poc-2",
   "start": "menu",
   "nodes": {
     "menu": {
@@ -26,7 +26,10 @@
         },
         {
           "label": "In the middle",
-          "next": "end_ticket"
+          "next": "ask_name",
+          "set": {
+            "priority": "High"
+          }
         },
         {
           "label": "Back to menu",
@@ -44,7 +47,10 @@
         },
         {
           "label": "No",
-          "next": "end_ticket"
+          "next": "ask_name",
+          "set": {
+            "priority": "Medium"
+          }
         }
       ]
     },
@@ -60,13 +66,40 @@
       ],
       "next": "end_steps"
     },
+    "ask_name": {
+      "text": "Let's send this to our support team. What is your full name?",
+      "input": "name",
+      "var": "name",
+      "placeholder": "Enter your full name",
+      "error": "Please enter your name",
+      "next": "ask_email"
+    },
+    "ask_email": {
+      "text": "What is your email address?",
+      "input": "email",
+      "var": "email",
+      "placeholder": "Enter your email address",
+      "error": "Please enter a valid email address",
+      "next": "ask_phone"
+    },
+    "ask_phone": {
+      "text": "What is your phone number?",
+      "input": "tel",
+      "var": "phone",
+      "placeholder": "Enter your phone number",
+      "error": "Please enter a valid phone number",
+      "country_code": "+1",
+      "next": "ticket_create"
+    },
+    "ticket_create": {
+      "type": "ticket",
+      "subject": "PoC 2B - install problem",
+      "priority": "Medium",
+      "text": "Thanks! Your ticket number is TICKET_NUMBER. Our team will follow up with you."
+    },
     "end_steps": {
       "type": "end",
       "text": "Try this: NEW TEXT, edited from GitHub"
-    },
-    "end_ticket": {
-      "type": "end",
-      "text": "This is where a ticket would be created. (Test: no ticket is created)"
     }
   }
 }
