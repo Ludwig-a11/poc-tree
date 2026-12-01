@@ -62,7 +62,7 @@
     },
     "end_steps": {
       "type": "end",
-      "text": "Try this: step 1, step 2, step 3. (Test text, edit me in tree.json)"
+      "text": "Try this: NEW TEXT, edited from GitHub"
     },
     "end_ticket": {
       "type": "end",
