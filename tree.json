@@ -1,0 +1,72 @@
+{
+  "version": "poc-1",
+  "start": "menu",
+  "nodes": {
+    "menu": {
+      "text": "Hello! This is the test bot. What do you need?",
+      "input": "buttons",
+      "options": [
+        {
+          "label": "Install problem",
+          "next": "stage"
+        },
+        {
+          "label": "Connection problem",
+          "next": "year"
+        }
+      ]
+    },
+    "stage": {
+      "text": "At what stage does it fail?",
+      "input": "buttons",
+      "options": [
+        {
+          "label": "At the start",
+          "next": "same_unit"
+        },
+        {
+          "label": "In the middle",
+          "next": "end_ticket"
+        },
+        {
+          "label": "Back to menu",
+          "next": "menu"
+        }
+      ]
+    },
+    "same_unit": {
+      "text": "Is it the same unit you used before?",
+      "input": "buttons",
+      "options": [
+        {
+          "label": "Yes",
+          "next": "end_steps"
+        },
+        {
+          "label": "No",
+          "next": "end_ticket"
+        }
+      ]
+    },
+    "year": {
+      "text": "What year is it?",
+      "input": "dropdown",
+      "options": [
+        "2027",
+        "2026",
+        "2025",
+        "2024",
+        "2023"
+      ],
+      "next": "end_steps"
+    },
+    "end_steps": {
+      "type": "end",
+      "text": "Try this: step 1, step 2, step 3. (Test text, edit me in tree.json)"
+    },
+    "end_ticket": {
+      "type": "end",
+      "text": "This is where a ticket would be created. (Test: no ticket is created)"
+    }
+  }
+}
